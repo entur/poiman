@@ -5,3 +5,6 @@ dist/
 .env.local
 bun.lockb
 .DS_Store
+# we're using bun, not npm
+package-lock.json
+
