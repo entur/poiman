@@ -128,12 +128,12 @@ export const api = {
     );
     const json = (await res.json()) as {
       features?: Array<{
-        properties: { label?: string; name?: string };
+        properties: { names?: { default?: string; display?: string } };
         geometry: { coordinates: [number, number] };
       }>;
     };
     return (json.features ?? []).map((f) => ({
-      label: f.properties.label ?? f.properties.name ?? "",
+      label: f.properties.names?.display ?? f.properties.names?.default ?? "",
       lon: f.geometry.coordinates[0],
       lat: f.geometry.coordinates[1],
     }));

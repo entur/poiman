@@ -1,7 +1,7 @@
 // Always use the prd Entur geocoder. It's a public, read-only service
 // and is the most stable tier; pinning here avoids a per-env config and
 // stops dev/staging flakes propagating into CI.
-const GEOCODER_BASE = "https://api.entur.io/geocoder/v2/autocomplete";
+const GEOCODER_BASE = "https://api.entur.io/geocoder/v3/autocomplete";
 
 const ET_CLIENT_NAME = "entur-poiman";
 
@@ -22,9 +22,10 @@ export async function geocode(req: Request): Promise<Response> {
     });
   }
   const upstream = new URL(GEOCODER_BASE);
-  upstream.searchParams.set("text", q);
-  upstream.searchParams.set("size", "5");
-  upstream.searchParams.set("sources", "openaddresses");
+  upstream.searchParams.set("q", q);
+  upstream.searchParams.set("limit", "5");
+  upstream.searchParams.set("sources", "kartverket-matrikkelenadresse");
+  upstream.searchParams.set("layers", "address");
   upstream.searchParams.set("lang", "no");
   try {
     const res = await fetch(upstream, {
