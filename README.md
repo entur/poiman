@@ -65,4 +65,4 @@ editors. A push to `main` here triggers a deploy there.
 
 ## License
 
-[EUPL-1.2](LICENSE.md)
+[EUPL-1.2](LICENSE.txt)
