@@ -23,6 +23,7 @@ describe("client styles", () => {
     const cssOut = out.outputs.find((o) => o.path.endsWith(".css"));
     expect(cssOut).toBeTruthy();
     const text = await cssOut!.text();
-    expect(text).toMatch(/@media[^{]*max-width:\s*720px/);
+    // Bun 1.5 writes (max-width: 720px) as (width <= 720px)
+    expect(text).toMatch(/@media[^{]*(max-width:\s*|width\s*<=\s*)720px/);
   });
 });
