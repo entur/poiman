@@ -1,4 +1,4 @@
-FROM oven/bun:1.4-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS build
+FROM oven/bun:1.5-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS build
 WORKDIR /app
 
 COPY package.json bun.lock* ./
@@ -16,14 +16,14 @@ RUN bun run build
 # Local-development target (docker-compose builds this). Alpine keeps a shell
 # for compose's `sh -c` watcher command; the distroless prod stage has none.
 # Source is bind-mounted at runtime; the baked node_modules is used as-is.
-FROM oven/bun:1.4-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS dev
+FROM oven/bun:1.5-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS dev
 WORKDIR /app
 COPY package.json bun.lock* ./
 COPY scripts ./scripts
 RUN bun install --frozen-lockfile
 EXPOSE 8080
 
-FROM oven/bun:1.4-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a
+FROM oven/bun:1.5-distroless@sha256:68cb4fac8a13b70a8f4921ef471fef7978959debf5b7381210665a873b354df2
 WORKDIR /app
 
 ENV NODE_ENV=production PORT=8080
